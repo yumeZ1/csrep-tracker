@@ -65,6 +65,6 @@ function draw(){
  if(!rows.length){const tr=el("tr"),td=el("td",msg||"No cases match these filters. Press Reset to see all of them.");td.colSpan=8;tr.append(td);$("body").append(tr)}
 }
 draw();
-fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()})
+fetch("https://script.google.com/macros/s/AKfycbzLFcmIhMkmQpI_7FnRCauTNfFgN4oXG4CctCs5WW_nyg0NqOND8cCyGJh59cv0tAMc/exec?t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()})
  .then(d=>{DATA=d;msg="";draw()}).catch(()=>{msg="Could not load the cases. Please reload the page.";draw()});
 </script></body></html>

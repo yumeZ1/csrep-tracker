@@ -61,7 +61,7 @@ function draw(){
  $("sk").value=key;$("count").textContent=rows.length+" of "+DATA.length+" cases";
  $("body").replaceChildren(...rows.map(r=>{const tr=el("tr");COLS.forEach(([k,h])=>{const td=el("td");td.dataset.l=h;
   if(k==="u"){const a=el("a","Open case");a.href=r.u;a.target="_blank";a.rel="noopener";td.append(a)}
-  else{const x=el("span",k==="d"?r.d.split("-").reverse().join("/"):r[k]);if(CLS[r[k]])x.className="tag "+CLS[r[k]];td.append(x)}
+  else{const x=el("span",k==="d"?r.d.replace(/(\d+)-(\d+)-(\d+)/,"$2/$3/$1"):r[k]);if(CLS[r[k]])x.className="tag "+CLS[r[k]];td.append(x)}
   if(k==="n")td.className="n";tr.append(td)});return tr}));
  if(!rows.length){const tr=el("tr"),td=el("td","No cases match these filters. Press Reset to see all of them.");td.colSpan=8;tr.append(td);$("body").append(tr)}
 }
